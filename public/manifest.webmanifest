@@ -1,0 +1,1 @@
+{ "name": "Wardlight", "short_name": "Wardlight", "description": "A 3D training house for sociosanitary care", "start_url": "/", "display": "standalone", "background_color": "#1B2F57", "theme_color": "#1B2F57", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

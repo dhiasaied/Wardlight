@@ -1,0 +1,83 @@
+import { q } from './make.js';
+
+export default {
+  id: 'm12', code: 'M12', room: 'The flat', title: 'Care at Home', short: 'Care at home',
+  tagline: 'You are at work. They are at home.',
+  summary: 'Organise a visit, stay safe when you work alone, make a home easier to live in and find the right distance with the family.',
+  outcomes: ['Plan a visit and set priorities when time is short', 'Protect yourself when you work alone', 'Suggest simple changes that make a home safer', 'Agree on clear limits with the family'],
+  lessons: [
+    { id: 'organise-alone', title: 'Organising visits and working alone', minutes: 11, summary: 'Before the bell, at the door, and when something isn’t right.',
+      sections: [
+        { h: 'Before you ring', list: ['Read the plan and the last notes', 'Phone charged, with the numbers of the office and the nurse', 'Somebody knows where you are and when you should finish', 'Gloves, gel, apron and shoe covers in your bag'] },
+        { h: 'A visit has a shape', table: { head: ['Moment', 'What you do'], rows: [['Arrival', 'Greet, clean your hands, ask how the night was, look around'], ['Essential care', 'Medicines as planned, toilet, washing, food and drink'], ['Comfort', 'Bed, small tidying, a few minutes of talk'], ['Before leaving', 'Phone and water within reach, door, gas, notes']] } },
+        { h: 'If time is short', p: ['Health and safety come first: breathing, medicines, drink, toilet, falls. The windows can wait. Tell the office if the time never fits the needs.'] },
+        { h: 'Your own safety', p: ['Leave if you feel threatened: by aggression, drugs, weapons or a loose dog. You may stop a visit and call from outside.'], note: { t: 'Nobody opens the door', d: 'Ring, knock, call the phone, look through the window, ask the neighbour. Then call the office at once and follow its procedure. If you see or hear someone in trouble, call 112.' } },
+      ],
+      terms: ['Lone working', 'Home care plan'],
+      lab: { type: 'cases', title: 'Four doors in one morning', intro: 'You are alone on your round. Decide what matters most at each door.',
+        cases: [
+          { name: '8:00, Dolores', look: { mood: 0.5, pose: 'sit', hair: '#E1E4E6', style: 'bun', tunic: '#1F7F62' }, say: 'You are twenty minutes late. She needs insulin supervision, breakfast, a shower and clean windows.', clues: ['Diabetes', 'She hasn’t eaten', 'The nurse’s plan gives fixed times'], o: ['Insulin and breakfast as planned, then a quick wash', 'Windows first, she asked for them', 'Shower, then see if there is time to eat'], why: 'Medicine and food with fixed times come first. Tell her honestly what has to wait.' },
+          { name: '9:15, Mr Weber', look: { mood: 0.2, pose: 'door', hair: '#8B8F96', style: 'short', tunic: '#46566B' }, say: 'Nobody answers. The shutters are closed and the newspaper is still outside.', clues: ['He is always up at seven', 'The phone rings inside', 'You hear a faint knocking'], o: ['Call 112 and the office, and stay there', 'Leave a note', 'Come back tomorrow'], why: 'Knocking from inside means he may be on the floor. That is an emergency.' },
+          { name: '10:30, Amira', look: { mood: 0.1, pose: 'point', hair: '#1E1613', style: 'short', tunic: '#C42D35' }, say: 'Her grandson has been drinking. He shouts and stands between you and the door.', clues: ['Aggressive', 'Your way out is blocked', 'Amira is in the next room'], o: ['Speak calmly, get out, then call for help', 'Shout back', 'Lock yourself in the bathroom and wait quietly'], why: 'You can only help from a safe place. Call 112 from outside if Amira is in danger.' },
+          { name: '11:45, Paul', look: { mood: 0.7, pose: 'sit', hair: '#C9CDD1', style: 'bald', tunic: '#2F69B8' }, say: 'He is happy with everything. You notice three days of tablets still in the box.', clues: ['Pill box full since Monday', 'He says he took them', 'Some dizziness'], o: ['Call the nurse now and write it down', 'Give him all of them now', 'Throw them away'], why: 'Never catch up on missed doses yourself. The nurse decides.' },
+        ] },
+      check: [
+        q('Before the first visit, somebody should know:', ['Where you are and when you should finish', 'What you had for breakfast', 'The family’s bank details', 'Nothing, it is your job'], 'When you work alone, this is your safety net.'),
+        q('You feel threatened during a visit. You:', ['Leave and call from a safe place', 'Stay to finish the shower', 'Argue', 'Hide'], 'No task is worth your safety.'),
+        q('What do you check before leaving?', ['Phone, water and walking aid within reach', 'The television programme', 'The neighbours', 'The wardrobe'], 'The person may be alone until tomorrow.'),
+        q('A client forgot three days of tablets. You:', ['Call the nurse', 'Give all of them at once', 'Say nothing', 'Give a double dose'], 'Doubling doses can be dangerous.'),
+      ] },
+    { id: 'safe-home', title: 'A home that helps', minutes: 11, summary: 'Rails, light, clear floors: small changes with a big effect.',
+      sections: [
+        { h: 'Walk the route', p: ['Follow the way the person uses most: bed to toilet at night, chair to kitchen. Most falls happen on familiar ground.'] },
+        { h: 'Room by room', table: { head: ['Place', 'Change'], rows: [['Bathroom', 'Fixed grab rails, non-slip mat, shower chair'], ['Bedroom', 'Lamp or motion light, bed at the right height'], ['Hall and stairs', 'Rail on both sides, marked edges, no cables'], ['Kitchen', 'Daily things between hip and shoulder height'], ['Everywhere', 'Loose rugs out, or fixed']] }, note: { t: 'A towel rail is not a grab rail', d: 'It comes out of the wall under weight. Grab rails must be fixed by someone who knows the wall.' } },
+        { h: 'It is their home', p: ['Suggest, explain and ask. The rug may be a wedding present. Perhaps it can hang on the wall. Changes made against the person’s will disappear the next day.'] },
+        { h: 'Heat, gas and smoke', p: ['Test smoke alarms, keep heaters away from curtains and look at old electric blankets. If you smell gas: no switches, open the windows, get out and call from outside.'] },
+      ],
+      terms: ['Grab rail', 'Occupational therapist'],
+      lab: { type: 'adapt', scene: 'flat', title: 'Adapt Mrs Alonso’s flat', intro: 'She comes home from hospital tomorrow with a walker. Make six changes that let her move safely. Leave what does no harm.',
+        items: [
+          { id: 'rug', label: 'Remove the loose rug', bad: true, why: 'The first thing a walker catches on.' },
+          { id: 'light', label: 'Fit a motion light on the way to the bathroom', bad: true, why: 'She gets up twice a night. Now the way lights itself.' },
+          { id: 'rail', label: 'Fit grab rails beside the toilet', bad: true, why: 'Screwed into the wall, at the right height for her.' },
+          { id: 'cable', label: 'Fix the cable along the wall', bad: true, why: 'No loop left to trip over.' },
+          { id: 'shelf', label: 'Move cups down from the top shelf', bad: true, why: 'Between hip and shoulder height, so no step stool is needed.' },
+          { id: 'table', label: 'Move the coffee table out of the way', bad: true, why: 'A walker needs about 80 cm of free width.' },
+          { id: 'photos', label: 'Take down the family photographs', bad: false, why: 'They are in nobody’s way, and they are hers.' },
+          { id: 'armchair', label: 'Replace her armchair', bad: false, why: 'It is firm, with armrests and the right height. Keep it.' },
+        ] },
+      check: [
+        q('Where do many falls at home happen at night?', ['On the way to the toilet', 'On the roof', 'In the garage', 'At the neighbour’s'], 'That is why light on this route helps so much.'),
+        q('Can a towel rail be used as a grab rail?', ['No, it can come out of the wall', 'Yes, always', 'Yes, with a towel on it', 'Only on the left'], 'Grab rails are fixed to carry body weight.'),
+        q('Mrs Alonso wants to keep her rug. You:', ['Look for a solution with her, such as fixing or hanging it', 'Throw it away while she sleeps', 'Report her', 'Ignore the danger'], 'Agreement lasts longer than orders.'),
+        q('You smell gas. You:', ['Open windows, touch no switches, leave and call', 'Turn on the light to look', 'Light a match', 'Finish the visit'], 'One spark from a switch is enough.'),
+      ] },
+    { id: 'family-home', title: 'Working with the family', minutes: 10, summary: 'Allies, not judges: clear roles, clear limits.',
+      sections: [
+        { h: 'You enter a story', p: ['A daughter who has been caring for years may hear every suggestion as criticism. Begin with what works: “You found a good way to help him up. Will you show me?”'] },
+        { h: 'Clear limits', table: { head: ['Request', 'Possible answer'], rows: [['“Could you do my ironing too?”', '“My time is planned for your mother. The office can tell you what is included.”'], ['“Keep the change.”', '“Thank you, but I’m not allowed to accept money.”'], ['“Give him half a tablet more.”', '“Only the nurse or doctor can change that. Let’s call.”'], ['“Don’t tell my sister.”', '“I can’t take sides. I’ll note what matters for his care.”']] } },
+        { h: 'Money and keys', p: ['Write down every purchase and keep receipts. Never use the person’s card and code. Keys are labelled with a number, not with a name and address.'], note: { t: 'Tired relatives', d: 'Irritation, tears or neglecting themselves can mean a relative is at the end of their strength. Mention respite care, support groups and the Family space on Wardlight.' } },
+        { h: 'The notebook', p: ['A notebook at home connects everybody: what was eaten, how the night was, what the nurse should know. Facts, no judgements. The family reads it too.'] },
+      ],
+      terms: ['Respite care', 'Professional distance'],
+      lab: { type: 'dialogue', title: 'The daughter at the door', intro: 'Sonia, 49, looks after her mother and works full time. She opens the door before you can ring.',
+        person: { name: 'Sonia', role: 'Daughter, 49', hair: '#6B3E26', skin: '#E3B08C', tunic: '#C42D35', style: 'bun' },
+        steps: [
+          { say: 'Yesterday your colleague left the kitchen in a mess!', o: [{ t: 'I’m sorry you came home to that. What did you find?', s: 2, r: 'Dishes everywhere. After ten hours of work.' }, { t: 'That wasn’t me.', s: 0, r: 'It’s always somebody else.' }, { t: 'We have very little time.', s: 1, r: 'And I have plenty, do I?' }] },
+          { say: 'And you could iron the shirts while Mum has her nap.', o: [{ t: 'I’d like to help, but my time is for your mother’s care. The office can tell you which services exist.', s: 2, r: 'Hmm. At least that’s clear.' }, { t: 'All right, just this once.', s: 0, r: 'Great, there are twelve of them. Every Tuesday, then.' }, { t: 'That’s not my job!', s: 0, r: 'Then what are you here for?' }] },
+          { say: 'I can’t go on like this for long.', o: [{ t: 'You’re carrying a lot. Have you heard of respite care? I can give you the number.', s: 2, r: 'A weekend off… I’d almost forgotten that exists.' }, { t: 'It’s the same for everyone.', s: 0, r: 'Then I’ll keep quiet.' }, { t: 'You should take better care of yourself.', s: 1, r: 'When, exactly?' }] },
+        ] },
+      check: [
+        q('A family asks you for tasks outside the plan. You:', ['Explain your role kindly and refer them to the office', 'Always say yes', 'Refuse and leave', 'Do it secretly'], 'Clear limits protect the relationship.'),
+        q('How do you handle shopping money?', ['Write everything down and keep receipts', 'From memory', 'With the person’s card and code', 'You round it up'], 'It protects the client and you.'),
+        q('A daughter criticises your colleague. You:', ['Listen and ask what happened', 'Defend the colleague at once', 'Criticise him as well', 'Say nothing'], 'Listening first lowers the tension. Then pass it on to the office.'),
+        q('What belongs in the notebook at home?', ['Facts useful for care', 'Opinions about the family', 'Your private phone number', 'Gossip'], 'Everybody reads it, including the person.'),
+      ] },
+  ],
+  extra: [
+    q('How should clients’ keys be labelled?', ['With a number only', 'With name and address', 'With the alarm code', 'With a photo of the house'], 'Lost keys must not lead anyone to the door.'),
+    q('A client offers you fifty euros. You:', ['Thank them, decline and tell the office', 'Take it, nobody will know', 'Ask for more', 'Take it for a colleague'], 'Gifts of money blur the relationship and may be against the rules.'),
+    q('Where should everyday cups stand?', ['Between hip and shoulder height', 'On the top shelf', 'On the floor', 'Behind the oven'], 'No climbing and no deep bending.'),
+    q('What do you do on arrival at a home?', ['Greet, clean your hands and look around', 'Start vacuuming', 'Open the fridge first', 'Fill in the notes for the whole visit'], 'The first minute shows whether something is different today.'),
+  ],
+};

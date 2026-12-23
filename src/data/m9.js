@@ -1,0 +1,81 @@
+import { q } from './make.js';
+
+export default {
+  id: 'm9', code: 'M9', room: 'The quiet room', title: 'Palliative Care, Families and Grief', short: 'The quiet room',
+  tagline: 'When there is nothing left to cure, there is still a great deal to do.',
+  summary: 'Give comfort at the end of life, stay beside families without empty phrases, and make room for grief, including your own.',
+  outcomes: ['Give simple comfort care and report distress quickly', 'Support a family with honest, plain words', 'Recognise grief in relatives, residents and colleagues'],
+  lessons: [
+    { id: 'comfort-care', title: 'Comfort at the end of life', minutes: 12, summary: 'Mouth, position, breathing, calm: small actions that matter most.',
+      sections: [
+        { h: 'What palliative care means', p: ['Palliative care relieves pain and distress in serious illness. It can begin long before the last days. It neither hastens nor delays death. The aim is the best possible day, as the person defines it.'] },
+        { h: 'What you can do', table: { head: ['Need', 'Comfort'], rows: [['Dry mouth', 'Moisten lips and mouth often, lip balm'], ['Breathlessness', 'Raise the backrest, fresh air, calm presence, call the nurse'], ['Position', 'Turn gently, pillows, only as much as comfort allows'], ['No appetite', 'Offer tiny amounts of favourites, never insist'], ['Fear', 'Sit down, hold a hand, stay']] }, note: { t: 'Pain without words', d: 'Look at the face, the hands, the breathing and any moaning when you move the person. Report it at once: it can be treated.' } },
+        { h: 'The last days', p: ['The person sleeps more, eats and drinks less, and hands and feet may become cold or mottled. Breathing can become irregular, with long pauses, or noisy. These changes are expected, but the nurse must know about them.'] },
+        { h: 'Keep talking', p: ['Hearing may last after other senses fade. Say who you are, explain what you do and never speak about the person as if they were not there. Ask about beliefs and rituals, and respect them.'] },
+      ],
+      terms: ['Palliative care', 'Comfort care'],
+      lab: { type: 'hazard', scene: 'quiet', title: 'A gentler room', intro: 'Teresa is in her last days. Find four things that disturb her comfort. Leave what does her good.',
+        items: [
+          { id: 'light', label: 'Bright lamp in her eyes', bad: true, why: 'Soft, indirect light is kinder to tired eyes.' },
+          { id: 'phone', label: 'Telephone ringing', bad: true, why: 'Silence it. Sudden noise startles someone who can’t explain it.' },
+          { id: 'water', label: 'Mouth care set out of reach', bad: true, why: 'A dry mouth is one of the most common discomforts. Keep it beside the bed.' },
+          { id: 'chair', label: 'Chair far from the bed', bad: true, why: 'Whoever comes should be able to sit close and hold her hand.' },
+          { id: 'photo', label: 'Family photograph', bad: false, why: 'Leave it where she can see it.' },
+          { id: 'flowers', label: 'Flowers from her garden', bad: false, why: 'She asked for them. Familiar things comfort.' },
+        ] },
+      check: [
+        q('Palliative care is:', ['Relief of pain and distress in serious illness', 'Only for the last hour of life', 'Giving up on the person', 'A way to hasten death'], 'It can start early, together with other treatment.'),
+        q('A dying person no longer wants to eat. You:', ['Offer tiny amounts and care for the mouth', 'Insist on finishing the plate', 'Feed them while they sleep', 'Stop all contact'], 'The body needs less. Forcing food can cause choking and distress.'),
+        q('How do you notice pain in someone who can’t speak?', ['Face, hands, breathing and reaction to movement', 'You can’t', 'Only by their temperature', 'By waiting until they complain'], 'Report what you see. Pain can be treated.'),
+        q('In the last days, you speak near the person:', ['As if they could hear everything', 'As if they were not there', 'Only in whispers in the corridor', 'About work problems'], 'Hearing may remain when other senses fade.'),
+      ] },
+    { id: 'family-support', title: 'Beside the family', minutes: 11, summary: 'What to say, what to leave out and how to include relatives.',
+      sections: [
+        { h: 'What families need', p: ['To know the person is comfortable, to be told what is happening, and to have something to do. Anger or silence is often fear.'] },
+        { h: 'Words that help', table: { head: ['Instead of', 'Try'], rows: [['“Be strong.”', '“This is very hard. I’m here.”'], ['“She’s in a better place.”', '“Tell me about her.”'], ['“I know how you feel.”', '“I can’t imagine how hard this is.”'], ['“At least he had a long life.”', '“You looked after him with so much love.”']] } },
+        { h: 'Invite them in', list: ['Show how to moisten the lips or apply hand cream', 'Suggest music, a prayer, a story, a photograph', 'Offer a chair, water, a blanket and time alone', 'Say when you will come back, and do it'], note: { t: 'Medical questions', d: '“How long does she have?” belongs to the nurse or doctor. Say so, and fetch them: “That’s an important question. I’ll ask the nurse to come now.”' } },
+        { h: 'When death comes', p: ['Do not hurry. Tell the nurse. Give the family time with the person. Cultures and religions differ in who may wash the body, how it is laid and how long someone stays. Ask before you touch.'] },
+      ],
+      terms: ['Empathy', 'Presence'],
+      lab: { type: 'dialogue', title: 'In the corridor', intro: 'Inés, 52, has just left her father’s room. He is dying. She is leaning against the wall.',
+        person: { name: 'Inés', role: 'Daughter, 52', hair: '#3B2A20', skin: '#C98F68', tunic: '#46566B', style: 'bob' },
+        steps: [
+          { say: 'I don’t know what to do in there. I just stand around.', o: [{ t: 'Being there already means a lot. Would you like me to show you how to moisten his lips?', s: 2, r: 'Yes. I’d like to do something for him.' }, { t: 'There’s nothing you can do.', s: 0, r: 'Then why am I here?' }, { t: 'Go home and rest.', s: 1, r: 'And if it happens tonight?' }] },
+          { say: 'Can he still hear me?', o: [{ t: 'Hearing may last to the end. Talk to him. Tell him what you want him to know.', s: 2, r: 'I never thanked him for the bicycle. I’ll tell him.' }, { t: 'No, he’s asleep.', s: 0, r: 'So it’s too late.' }, { t: 'Nobody knows.', s: 1, r: 'I see.' }] },
+          { say: 'How long does he have?', o: [{ t: 'That’s an important question. I’ll ask the nurse to come and talk with you now.', s: 2, r: 'Thank you for not walking past me.' }, { t: 'A day at most, I’d say.', s: 0, r: 'A day? Are you sure?' }, { t: 'Don’t think about that.', s: 0, r: 'I can’t think about anything else.' }] },
+        ] },
+      check: [
+        q('Which sentence helps a grieving relative?', ['“This is very hard. I’m here.”', '“Be strong.”', '“I know exactly how you feel.”', '“It could be worse.”'], 'It acknowledges the pain without correcting it.'),
+        q('A son asks how long his mother will live. You:', ['Bring the nurse or doctor to answer', 'Give your own estimate', 'Change the subject', 'Say everything will be fine'], 'A wrong guess can hurt for years.'),
+        q('How can you include the family?', ['Show them a simple comfort gesture', 'Ask them to wait outside', 'Give them the medicines to manage', 'Leave them the paperwork'], 'Doing something small eases helplessness.'),
+        q('Before washing the body after a death, you:', ['Ask about family wishes and rituals', 'Start immediately', 'Open the door', 'Ask the family to leave for good'], 'Customs differ, and this moment can’t be repeated.'),
+      ] },
+    { id: 'grief', title: 'Grief has many faces', minutes: 10, summary: 'Grief in relatives, residents and the team, and when to ask for help.',
+      sections: [
+        { h: 'No fixed order', p: ['Grief does not follow stages in a neat line. Sadness, anger, relief, guilt and numbness can come in one afternoon. All of them are normal.'] },
+        { h: 'Residents grieve too', p: ['When a neighbour dies, others notice. Tell them honestly, in simple words, and give them a chance to say goodbye. Silence makes people afraid that nobody will speak about them either.'], note: { t: 'Dementia and loss', d: 'Tell a person with dementia about a death once, gently, with someone they trust. If they ask again later, answer the feeling: “You’re thinking of him. You loved him very much.”' } },
+        { h: 'And you', p: ['You cared for this person, perhaps for years. Feeling sad is not unprofessional. Talk to a colleague, attend the farewell if you can, and take five minutes before the next room.'], list: ['Name what you did well for the person', 'Share a memory with the team', 'Keep a small ritual: a candle, a note, a walk'] },
+        { h: 'When to ask for more help', p: ['Look for someone who, months later, can’t eat, sleep or leave the house, or who says life has no meaning. Tell the nurse or psychologist. If anyone speaks of wanting to die, do not leave them alone and get help immediately.'] },
+      ],
+      terms: ['Grief', 'Farewell ritual'],
+      lab: { type: 'dialogue', title: 'The empty chair', intro: 'Two days ago Rafael died. Marta, 87, ate beside him for four years. Today she hasn’t touched her soup.',
+        person: { name: 'Marta', role: 'Resident, 87', hair: '#F4F6F4', skin: '#E3B08C', tunic: '#2F69B8', style: 'bun', glasses: true },
+        steps: [
+          { say: 'They’ve taken his chair away.', o: [{ t: 'That was Rafael’s place. You miss him.', s: 2, r: 'He always gave me his bread.' }, { t: 'We needed it for a new resident.', s: 0, r: 'So quickly.' }, { t: 'Your soup is getting cold.', s: 0, r: 'I don’t want it.' }] },
+          { say: 'Nobody told us. We just saw the empty room.', o: [{ t: 'I’m sorry. You should have been told. What would you like to know?', s: 2, r: 'Whether he was alone.' }, { t: 'We didn’t want to upset you.', s: 1, r: 'I’m eighty-seven. I know what death is.' }, { t: 'We’re not allowed to talk about it.', s: 0, r: 'Then I won’t ask again.' }] },
+          { say: 'I’d have liked to say goodbye.', o: [{ t: 'We can still do that. Shall we light a candle and tell his story together this afternoon?', s: 2, r: 'Yes. I’ll tell the one about the bread.' }, { t: 'It’s too late for that now.', s: 0, r: 'Yes. Too late.' }, { t: 'Try to think of something else.', s: 0, r: 'Take the plate away, please.' }] },
+        ] },
+      check: [
+        q('Grief usually:', ['Moves back and forth, with mixed feelings', 'Follows five fixed stages', 'Ends after two weeks', 'Is always visible as tears'], 'There is no correct order or duration.'),
+        q('A resident has died. The other residents should be:', ['Told honestly and offered a way to say goodbye', 'Kept in the dark', 'Told that he moved away', 'Asked not to mention it'], 'They notice. Silence makes them feel nobody will speak of them either.'),
+        q('After the death of someone you cared for, feeling sad is:', ['Normal, and worth sharing with colleagues', 'Unprofessional', 'A reason to resign', 'Something to hide'], 'Talking about it protects you over time.'),
+        q('A widower says he no longer wants to live. You:', ['Stay with him and get help immediately', 'Tell him it will pass', 'Keep it secret as he asked', 'Leave him to rest alone'], 'Talk of dying is always taken seriously and always reported.'),
+      ] },
+  ],
+  extra: [
+    q('Which small care brings most relief in the last days?', ['Moistening the mouth regularly', 'A cold shower', 'A full meal', 'Bright light'], 'A dry mouth is very common, and easy to relieve.'),
+    q('Breathing becomes irregular with long pauses. You:', ['Tell the nurse and stay calmly with the person', 'Shake the person', 'Leave the room', 'Start singing loudly'], 'It is an expected change near death, but the nurse must know.'),
+    q('“She’s in a better place” may:', ['Hurt someone who sees it differently', 'Always comfort', 'Be required by protocol', 'Replace listening'], 'Listen first. Beliefs belong to the family.'),
+    q('A person with dementia asks again for her dead brother. You:', ['Speak about how much she loved him', 'Announce the death again each time', 'Say he is on his way', 'Tell her to stop asking'], 'Answer the feeling without making her live the loss again.'),
+  ],
+};

@@ -1,0 +1,81 @@
+import { q } from './make.js';
+
+export default {
+  id: 'm8', code: 'M8', room: 'The mobility room', title: 'Transfers, Hoists and Your Back', short: 'Mobility room',
+  tagline: 'If it feels heavy, the method is wrong.',
+  summary: 'Choose the right level of help for each transfer, use a hoist step by step with a colleague, and protect your own back for a long career.',
+  outcomes: ['Match the transfer to what the person can do today', 'Carry out a hoist transfer in the right order', 'Recognise and correct postures that injure your back'],
+  lessons: [
+    { id: 'choose-transfer', title: 'Choosing the right transfer', minutes: 11, summary: 'What the person can do decides the method, not the clock.',
+      sections: [
+        { h: 'Four questions before each move', list: ['Can the person follow an instruction?', 'Can they sit without support?', 'Can they put weight on at least one leg?', 'Is anything different today: pain, dizziness, a new medicine?'] },
+        { h: 'From less help to more', table: { head: ['The person', 'The method'], rows: [['Stands and steps with a little support', 'One carer beside them, walking aid ready'], ['Stands briefly but can’t step', 'Stand aid or turning disc, as the plan says'], ['Sits well but can’t stand', 'Transfer board'], ['Can’t sit or can’t follow instructions', 'Full hoist, two carers']] }, note: { t: 'The plan comes first', d: 'A physiotherapist or nurse decides the method. If what you see today doesn’t match the plan, choose the safer option and report it.' } },
+        { h: 'Prepare the space', p: ['Clear the route, lock brakes, remove armrests and footrests that are in the way and put closed shoes on. Agree on one signal: “Ready, steady, stand.”'] },
+        { h: 'Never like this', p: ['Do not pull under the armpits, by the arms or by the trousers. It injures shoulders and skin. Do not let the person hold on to your neck.'] },
+      ],
+      terms: ['Transfer board', 'Stand aid', 'Weight-bearing'],
+      lab: { type: 'cases', title: 'How will she move today?', intro: 'Four residents need to get up. Choose the method that fits each of them this morning.',
+        cases: [
+          { name: 'Carmen, 76', look: { mood: 0.8, pose: 'stand', hair: '#E1E4E6', style: 'bob', tunic: '#1F7F62' }, say: 'She stands and takes steps with a hand on her walker.', clues: ['Follows instructions', 'Stands firmly', 'No pain today'], o: ['Walk beside her with the walker', 'Use the full hoist', 'Carry her'], why: 'Too much help is harmful as well. She keeps her strength by using it.' },
+          { name: 'Mr Ruiz, 82', look: { mood: 0.6, pose: 'sit', hair: '#C9CDD1', style: 'short', tunic: '#2F69B8' }, say: 'He sits well and has strong arms, but his legs no longer hold him.', clues: ['Good balance when sitting', 'No weight on the legs', 'Follows instructions'], o: ['Transfer board from bed to chair', 'Stand aid', 'Lift him under the arms'], why: 'He can slide across using his arms. A stand aid needs legs that carry weight.' },
+          { name: 'Leonor, 90', look: { mood: 0.3, pose: 'slump', hair: '#F4F6F4', style: 'bun', tunic: '#8C3A5E' }, say: 'She falls to one side when sitting and doesn’t follow instructions.', clues: ['No sitting balance', 'Can’t cooperate', 'The plan says two carers'], o: ['Full hoist with two carers', 'Transfer board alone', 'Stand aid'], why: 'Without balance or cooperation only a full hoist is safe.' },
+          { name: 'Andrés, 71', look: { mood: 0.2, pose: 'hold', skin: '#E3C4A8', hair: '#8B8F96', style: 'short', tunic: '#B9500F' }, say: 'He usually walks with you. Today he is pale and dizzy when he sits up.', clues: ['Pale', 'Dizzy on sitting', 'New blood pressure tablet since yesterday'], o: ['Lay him back and call the nurse before any transfer', 'Go quickly before he gets worse', 'Do it as usual, the plan says so'], why: 'The plan was written for his usual state. A change today comes first.' },
+        ] },
+      check: [
+        q('A resident can sit but can’t put weight on their legs. Which method fits?', ['Transfer board', 'Walking with a frame', 'Stand aid', 'Pulling by the arms'], 'It lets the person slide without standing.'),
+        q('Who decides the transfer method?', ['The care plan, set by a physiotherapist or nurse', 'The strongest carer', 'The family', 'Whoever arrives first'], 'You check whether it still fits today, and report changes.'),
+        q('Why not lift someone under the armpits?', ['It injures their shoulders and your back', 'It is too slow', 'It needs a form', 'It tickles'], 'The joint takes the full body weight.'),
+        q('What do you do with the wheelchair before a transfer?', ['Lock the brakes and move the footrests away', 'Leave it free to roll', 'Tilt it back', 'Put it behind you'], 'Most accidents happen because the chair moves or feet catch.'),
+      ] },
+    { id: 'hoist', title: 'Using a hoist', minutes: 12, summary: 'Sling, checks, lift and landing, with two carers and a calm voice.',
+      sections: [
+        { h: 'Before you start', p: ['Hoists are safe when they are checked. Look at the battery, the emergency stop, the date of the last inspection, the maximum weight and the state of the sling.'], list: ['The right sling size for this person', 'No tears, loose stitches or worn loops', 'Two carers unless the plan says otherwise', 'You have been trained on this model'] },
+        { h: 'Placing the sling', p: ['Roll the person gently to one side, tuck the sling, roll back. The lower edge reaches the tailbone and the leg pieces pass under the thighs. Smooth out the folds, because they press on the skin.'] },
+        { h: 'Lift and stop', p: ['Raise the person a few centimetres and stop. Check every loop, the posture and the comfort. Only then continue. Keep the person low, move the hoist slowly and keep one hand near them.'], note: { t: 'Brakes', d: 'On most mobile hoists the brakes stay off while lifting, so the hoist can centre itself over the person. The wheelchair’s brakes are on. Follow the manual of your model.' } },
+        { h: 'A person, not a load', p: ['Hanging in the air is frightening. Say what comes next, look at the person and cover their legs. Never leave anyone alone in a sling.'] },
+      ],
+      terms: ['Hoist', 'Sling'],
+      lab: { type: 'sequence', scene: 'hoist', title: 'A calm flight', intro: 'Mrs Leal goes from bed to wheelchair with the hoist. Choose the steps in the right order.',
+        steps: [
+          { t: 'Explain the move and check hoist and sling', why: 'Consent and equipment come before everything else.' },
+          { t: 'Roll her and place the sling under her', why: 'From tailbone to shoulders, without folds.' },
+          { t: 'Attach the loops and lower the bed', why: 'Shoulders and legs, the same length on both sides.' },
+          { t: 'Lift a few centimetres, stop and check', why: 'If a loop slips now, she lands on the mattress.' },
+          { t: 'Turn her towards the wheelchair', why: 'Low, slow and with a hand near her.' },
+          { t: 'Lower her into the chair and remove the sling', why: 'Hips well back, brakes on. Then ask how she feels.' },
+        ] },
+      check: [
+        q('After lifting a few centimetres, you:', ['Stop and check every loop', 'Continue at full speed', 'Leave to fetch the chair', 'Remove the sling'], 'The mattress is still underneath if something slips.'),
+        q('The sling has a loose seam. You:', ['Take it out of use and report it', 'Use it one last time', 'Tie a knot', 'Turn it inside out'], 'A damaged sling can fail under weight.'),
+        q('How many carers does a full hoist usually need?', ['Two', 'One, if in a hurry', 'Four', 'None, it is automatic'], 'One operates, the other guides and reassures.'),
+        q('Can you leave someone in the sling for a minute?', ['No, never alone', 'Yes, if the brakes are on', 'Yes, if they are asleep', 'Yes, behind a closed door'], 'A fall from a sling can be fatal.'),
+      ] },
+    { id: 'back-care', title: 'Protecting your back', minutes: 10, summary: 'Posture, equipment and habits that keep you working without pain.',
+      sections: [
+        { h: 'Why backs give way', p: ['Most back injuries build up through hundreds of small bends and twists. Beds that are too low are among the most common causes, and one button corrects them.'] },
+        { h: 'Six rules', list: ['Bring the bed up to the height of your hips', 'Stand close, feet apart, one in front of the other', 'Bend hips and knees, keep your back in its natural curve', 'Turn with your feet, not your spine', 'Use your body weight instead of your arms', 'Ask for the equipment or a colleague before you need them'] },
+        { h: 'Pushing beats lifting', p: ['Slide sheets, boards and hoists take the weight. No technique makes it safe to lift an adult by hand on your own.'], note: { t: 'If someone starts to fall', d: 'Don’t try to hold them upright. Stay close, bend your knees and guide them down along your leg, protecting the head.' } },
+        { h: 'After the shift', p: ['Walk, stretch gently and keep moving. Report pain early: a changed task today can prevent months away from work.'] },
+      ],
+      terms: ['Body mechanics', 'Ergonomics'],
+      lab: { type: 'cases', title: 'What is wrong here?', intro: 'Watch four colleagues at work. Choose the correction that protects each of them.',
+        cases: [
+          { name: 'Making a bed', look: { mood: 0.4, pose: 'bend', hair: '#3B2A20', style: 'bun', tunic: '#2F69B8', prop: 'bed' }, say: 'Nadia is making a bed that is at knee height.', clues: ['Back fully bent', 'Straight legs', 'The bed can be raised'], o: ['Raise the bed to hip height', 'Work faster', 'Put on a back belt'], why: 'The bed moves so that your back doesn’t have to.' },
+          { name: 'Reaching across', look: { mood: 0.4, pose: 'reach', hair: '#6B3E26', style: 'short', tunic: '#1F7F62', prop: 'bed' }, say: 'Leo leans over the bed to turn a resident on the far side.', clues: ['Arms fully stretched', 'Feet together', 'Far from the person'], o: ['Go to the other side and work close to the person', 'Lean on the bed rail', 'Pull harder'], why: 'The further away the weight, the heavier it is for your back.' },
+          { name: 'Moving a box', look: { mood: 0.5, pose: 'squat', hair: '#1E1613', style: 'bob', tunic: '#B9500F', prop: 'box' }, say: 'Sofía picks up a box of supplies.', clues: ['Knees bent', 'Back in its natural curve', 'Box close to her body'], o: ['Nothing to correct: she stands up with her legs', 'She should keep her legs straight', 'She should hold the box further away'], why: 'This is the posture to copy.' },
+          { name: 'Placing a resident', look: { mood: 0.3, pose: 'twist', hair: '#8B8F96', style: 'short', tunic: '#8C3A5E', prop: 'box' }, say: 'Marc turns his upper body while his feet stay still.', clues: ['Feet planted', 'Shoulders turned', 'Load in his hands'], o: ['Move the feet and turn the whole body', 'Turn faster', 'Hold his breath'], why: 'Twisting under load is what the discs of the spine tolerate least.' },
+        ] },
+      check: [
+        q('What do you do first before caring for someone in bed?', ['Raise the bed to hip height', 'Kneel on the mattress', 'Bend your back', 'Take off your shoes'], 'It saves dozens of bends in each shift.'),
+        q('A resident starts to fall beside you. You:', ['Guide them down along your leg and protect the head', 'Hold them up with all your strength', 'Step away', 'Pull them by the arm'], 'Stopping a fall by force injures two people.'),
+        q('How do you change direction with a load?', ['By moving your feet', 'By twisting your waist', 'By leaning back', 'By swinging it'], 'The spine is weakest when it bends and twists together.'),
+        q('Lifting an adult alone by hand is:', ['Never safe, whatever the technique', 'Fine with straight legs', 'Fine if you are strong', 'Fine once a day'], 'Use a slide sheet, a board, a hoist or a colleague.'),
+      ] },
+  ],
+  extra: [
+    q('Where should you stand when helping someone up?', ['Close, slightly to the side', 'An arm’s length away', 'Behind the chair', 'On the other side of the bed'], 'Close means less strain and more support.'),
+    q('A resident who can walk with a walker should be:', ['Encouraged to walk with it', 'Moved by wheelchair, it is faster', 'Hoisted', 'Kept in bed'], 'Strength that isn’t used is lost within days.'),
+    q('What does a slide sheet remove?', ['Friction', 'Weight', 'The need for consent', 'The need for a colleague in every case'], 'Less friction protects the skin and your back.'),
+    q('You feel back pain after a shift. You:', ['Report it early and ask for advice', 'Hide it', 'Take a colleague’s tablets', 'Lie in bed for two weeks'], 'Early reporting and gentle movement help most.'),
+  ],
+};
